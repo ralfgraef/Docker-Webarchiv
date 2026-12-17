@@ -1,0 +1,10 @@
+workers: 2
+maxCrawlDepth: 1
+userAgent: "Docker-Webarchivierung/1.0"
+seeds:
+  - url: "https://www.spd.de/"
+  - url: "https://www.spdfraktion.de/"
+  - url: "https://www.vorwaerts.de/"
+
+# Ausgabe: /crawls/collections/SPD/
+collection: "SPD"

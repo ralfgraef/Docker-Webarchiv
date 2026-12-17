@@ -1,0 +1,42 @@
+services:
+  pywb:
+    build:
+      context: .
+      dockerfile: pywb/Dockerfile
+    container_name: pywb
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/pywb:/app/data
+      - ./data/crawls:/app/imports
+    restart: unless-stopped
+
+  browsertrix-crawler-spd:
+    image: webrecorder/browsertrix-crawler:latest
+    container_name: browsertrix-crawler-spd
+    profiles:
+      - crawler-spd
+    volumes:
+      - ./data/crawls:/crawls
+      - ./browsertrix/crawl-config-spd.yaml:/config/crawl-config.yaml:ro
+    command: ["crawl", "--config", "/config/crawl-config.yaml"]
+
+  browsertrix-crawler-gewerkschaften:
+    image: webrecorder/browsertrix-crawler:latest
+    container_name: browsertrix-crawler-gewerkschaften
+    profiles:
+      - crawler-gewerkschaften
+    volumes:
+      - ./data/crawls:/crawls
+      - ./browsertrix/crawl-config-gewerkschaften.yaml:/config/crawl-config.yaml:ro
+    command: ["crawl", "--config", "/config/crawl-config.yaml"]
+
+  browsertrix-crawler-sonstige:
+    image: webrecorder/browsertrix-crawler:latest
+    container_name: browsertrix-crawler-sonstige
+    profiles:
+      - crawler-sonstige
+    volumes:
+      - ./data/crawls:/crawls
+      - ./browsertrix/crawl-config-sonstige.yaml:/config/crawl-config.yaml:ro
+    command: ["crawl", "--config", "/config/crawl-config.yaml"]

@@ -1,0 +1,11 @@
+workers: 2
+maxCrawlDepth: 1
+userAgent: "Docker-Webarchivierung/1.0"
+seeds:
+  - url: "https://www.dgb.de/"
+  - url: "https://www.verdi.de/"
+  - url: "https://www.igmetall.de/"
+  - url: "https://www.ngg.net/"
+
+# Ausgabe: /crawls/collections/Gewerkschaften/
+collection: "Gewerkschaften"
