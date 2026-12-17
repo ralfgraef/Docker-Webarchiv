@@ -1,1 +1,3 @@
 /app/imports/collections/Sonstige/archive/rec-937ff6589079-Sonstige-20261217101901255-0.warc.gz
+/app/imports/collections/SPD/archive/rec-c3b00889ab38-SPD-20261217122321045-0.warc.gz
+/app/imports/collections/SPD/archive/rec-c3b00889ab38-SPD-20261217122330016-1.warc.gz
