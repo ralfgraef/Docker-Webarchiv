@@ -1,0 +1,6 @@
+# Crawl- und Archivdaten nicht versionieren
+data/crawls/
+data/pywb/collections/
+
+# Laufzeitstatus von pywb
+data/pywb/.auto-imported-warcs.txt

@@ -3,6 +3,7 @@
 Diese Umgebung stellt bereit:
 
 - **pywb** unter `http://localhost:8080`
+- pywb mit angepasster Startseite (Layout + Baumnavigation inkl. `SPD` und `Sonstige`)
 - **Browsertrix Crawler** als drei optionale Compose-Profile:
   - `crawler-spd`
   - `crawler-gewerkschaften`
@@ -33,6 +34,13 @@ docker compose up -d pywb
 Danach ist pywb erreichbar unter:
 
 - `http://localhost:8080`
+
+Hinweis bei bestehenden Setups: Nach Änderungen am pywb-Image einmal neu bauen:
+
+```bash
+docker compose build pywb
+docker compose up -d pywb
+```
 
 ## Browsertrix-Crawl ausführen
 

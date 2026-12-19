@@ -1,3 +1,9 @@
 # Exclude pywb collections from Docker build context upload
 **/collections
 **/collections/**
+
+# Exclude crawl/import data directories from build context
+data/crawls
+data/crawls/**
+data/pywb/collections
+data/pywb/collections/**

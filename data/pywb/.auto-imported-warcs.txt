@@ -1,3 +1,8 @@
 /app/imports/collections/Sonstige/archive/rec-937ff6589079-Sonstige-20261217101901255-0.warc.gz
 /app/imports/collections/SPD/archive/rec-c3b00889ab38-SPD-20261217122321045-0.warc.gz
 /app/imports/collections/SPD/archive/rec-c3b00889ab38-SPD-20261217122330016-1.warc.gz
+/app/imports/collections/Sonstige/archive/rec-b381faff37c8-Sonstige-20261217184003588-0.warc.gz
+/app/imports/collections/SPD/archive/rec-fa3a2ed5e54b-SPD-20261217191442342-0.warc.gz
+/app/imports/collections/SPD/archive/rec-fa3a2ed5e54b-SPD-20261217191446874-1.warc.gz
+/app/imports/collections/SPD/archive/rec-fa3a2ed5e54b-SPD-20261217201119378-0.warc.gz
+/app/imports/collections/SPD/archive/rec-fa3a2ed5e54b-SPD-20261217201419530-1.warc.gz

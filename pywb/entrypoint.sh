@@ -6,6 +6,8 @@ cd /app/data
 
 IMPORT_ROOT="/app/imports"
 IMPORT_STATE="/app/data/.auto-imported-warcs.txt"
+CUSTOM_TEMPLATE_SRC_DIR="/opt/pywb-templates"
+CUSTOM_TEMPLATE_DST_DIR="/app/data/templates"
 
 init_collection() {
   collection="$1"
@@ -63,6 +65,9 @@ start_import_watcher() {
 init_collection "SPD"
 init_collection "Gewerkschaften"
 init_collection "Sonstige"
+
+mkdir -p "$CUSTOM_TEMPLATE_DST_DIR"
+cp -R "$CUSTOM_TEMPLATE_SRC_DIR"/. "$CUSTOM_TEMPLATE_DST_DIR"/
 
 touch "$IMPORT_STATE"
 start_import_watcher &
