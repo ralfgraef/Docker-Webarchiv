@@ -138,6 +138,10 @@
         color: var(--fes-red-dark);
     }
 
+    .section-nav a.collection-link {
+        color: var(--fes-red);
+    }
+
     .section-nav a.is-active {
         position: relative;
         background: #fff0f0;
@@ -318,7 +322,7 @@
     }
 
     .tree-subnode {
-        color: #2c343d;
+        color: var(--fes-red);
         text-decoration: none;
         font-weight: 600;
         line-height: 1.35;
@@ -482,6 +486,14 @@
         animation: staggerIn 0.5s ease both;
     }
 
+    .tiles a,
+    .tiles a:hover,
+    .tiles a:focus,
+    .tiles a:focus-visible,
+    .tiles a * {
+        text-decoration: none !important;
+    }
+
     .tile:nth-child(1) { animation-delay: 0.06s; }
     .tile:nth-child(2) { animation-delay: 0.12s; }
     .tile:nth-child(3) { animation-delay: 0.18s; }
@@ -520,6 +532,14 @@
         font-weight: 800;
     }
 
+    .icon.icon-label {
+        width: auto;
+        min-width: 38px;
+        padding: 0 10px;
+        white-space: nowrap;
+        font-size: 0.78rem;
+    }
+
     .arrow {
         font-size: 1.25rem;
         line-height: 1;
@@ -531,6 +551,10 @@
         font-size: 1.2rem;
         line-height: 1.2;
         font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
+    }
+
+    .tile.collection-tile h2 {
+        color: var(--fes-red);
     }
 
     .tile p {
@@ -653,7 +677,7 @@
             {% include "fes-logo.svg" %}
             <div class="brand-text">
                 <strong>Webarchiv</strong>
-                <span>Zentraler Zugang zu allen Bereichen</span>
+                <span>im Archiv der sozialen Demokratie (AdsD)</span>
             </div>
         </div>
     </header>
@@ -662,8 +686,8 @@
         <nav class="section-nav" aria-label="Hauptbereiche">
             <a class="is-active" href="{{ app_prefix }}/" aria-current="page">Start</a>
             <a href="https://collections.fes.de" target="_blank" rel="noopener noreferrer">Recherche im AdsD</a>
-            <a href="{{ app_prefix }}/Sonstige">Pressemitteilungen</a>
-            <a href="{{ app_prefix }}/Gewerkschaften">SolRWayback</a>
+            <a class="collection-link" href="{{ app_prefix }}/Sonstige">Pressemitteilungen</a>
+            <a class="collection-link" href="{{ app_prefix }}/Gewerkschaften">SolRWayback</a>
         </nav>
     </header>
 
@@ -707,40 +731,40 @@
     </section>
 
     <section class="tiles" aria-label="Navigation">
-        <a class="tile" href="{{ app_prefix }}/SPD" aria-label="Zur Collection SPD wechseln">
+        <a class="tile collection-tile" href="{{ app_prefix }}/SPD" aria-label="Zur Sammlung SPD wechseln">
             <div class="tile-header">
-                <div class="icon" aria-hidden="true">S</div>
+                <div class="icon icon-label" aria-hidden="true">Sammlung SPD</div>
                 <span class="arrow" aria-hidden="true">&rarr;</span>
             </div>
             <h2>SPD</h2>
-            <p>Zur Collection SPD wechseln und archivierte Inhalte durchsuchen.</p>
+            <p>Zur Sammlung SPD wechseln und archivierte Inhalte durchsuchen.</p>
         </a>
 
-        <a class="tile" href="{{ app_prefix }}/Sonstige" aria-label="Zur Collection Sonstige wechseln">
+        <a class="tile collection-tile" href="{{ app_prefix }}/Gewerkschaften" aria-label="Zur Sammlung Gewerkschaften wechseln">
             <div class="tile-header">
-                <div class="icon" aria-hidden="true">O</div>
-                <span class="arrow" aria-hidden="true">&rarr;</span>
-            </div>
-            <h2>Sonstige</h2>
-            <p>Zur Collection Sonstige wechseln und archivierte Inhalte durchsuchen.</p>
-        </a>
-
-        <a class="tile" href="{{ app_prefix }}/Gewerkschaften" aria-label="Zur Collection Gewerkschaften wechseln">
-            <div class="tile-header">
-                <div class="icon" aria-hidden="true">G</div>
+                <div class="icon icon-label" aria-hidden="true">Sammlung Gewerkschaften</div>
                 <span class="arrow" aria-hidden="true">&rarr;</span>
             </div>
             <h2>Gewerkschaften</h2>
-            <p>Zur Collection Gewerkschaften wechseln und archivierte Inhalte durchsuchen.</p>
+            <p>Zur Sammlung Gewerkschaften wechseln und archivierte Inhalte durchsuchen.</p>
+        </a>
+
+        <a class="tile collection-tile" href="{{ app_prefix }}/Sonstige" aria-label="Zur Sammlung Sonstige wechseln">
+            <div class="tile-header">
+                <div class="icon icon-label" aria-hidden="true">Sammlung Sonstige</div>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <h2>Sonstige</h2>
+            <p>Zur Sammlung Sonstige wechseln und archivierte Inhalte durchsuchen.</p>
         </a>
 
         <a class="tile" href="{{ app_prefix }}/" aria-label="Zur pywb-Startseite wechseln">
             <div class="tile-header">
-                <div class="icon" aria-hidden="true">A</div>
+                <div class="icon icon-label" aria-hidden="true">Sammlung Twitter</div>
                 <span class="arrow" aria-hidden="true">&rarr;</span>
             </div>
-            <h2>Alle Collections</h2>
-            <p>Übersicht über alle verfügbaren pywb-Collections öffnen.</p>
+            <h2>Alle Sammlungen</h2>
+            <p>Übersicht über alle verfügbaren pywb-Sammlungen öffnen.</p>
         </a>
     </section>
 

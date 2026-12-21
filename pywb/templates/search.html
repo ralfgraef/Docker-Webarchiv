@@ -1,0 +1,440 @@
+{% extends "base.html" %}
+{% set app_prefix = env['pywb.app_prefix'] + ('/' + env.pywb_lang if env.pywb_lang else '') %}
+
+{% block header %}
+<header class="search-page-header">
+  <header class="topbar">
+    <div class="brand">
+      {% include "fes-logo.svg" %}
+      <div class="brand-text">
+        <strong>Webarchiv</strong>
+        <span>im Archiv der sozialen Demokratie (AdsD)</span>
+      </div>
+    </div>
+  </header>
+  <header class="site-head" aria-label="Kopfbereich">
+    <nav class="section-nav" aria-label="Hauptbereiche">
+      <a href="{{ app_prefix }}/">Start</a>
+      <a href="https://collections.fes.de" target="_blank" rel="noopener noreferrer">Recherche im AdsD</a>
+      <a class="collection-link{% if coll == 'Sonstige' %} is-active{% endif %}" href="{{ app_prefix }}/Sonstige"{% if coll == 'Sonstige' %} aria-current="page"{% endif %}>Pressemitteilungen</a>
+      <a class="collection-link{% if coll == 'Gewerkschaften' %} is-active{% endif %}" href="{{ app_prefix }}/Gewerkschaften"{% if coll == 'Gewerkschaften' %} aria-current="page"{% endif %}>SolRWayback</a>
+    </nav>
+  </header>
+</header>
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<script>
+  var filterMods = {
+    '=': "Enthält",
+    '==': "Entspricht genau",
+    '=~': "Entspricht Ausdruck",
+    '=!': "Enthält nicht",
+    '=!=': "Ist nicht",
+    '=!~': "Beginnt nicht mit"
+  };
+  var noFilter = "Kein Filter";
+  window.wb_prefix = "{{ wb_prefix }}";
+</script>
+<script src="{{ static_prefix }}/search.js"></script>
+<style>
+  :root {
+    --fes-red: #d71920;
+    --fes-red-dark: #b81319;
+    --bg-main: #f4f4f4;
+    --bg-panel: #ffffff;
+    --text-main: #1e2328;
+    --text-muted: #5c646d;
+    --line: #d9dde2;
+    --radius: 8px;
+    --shadow: 0 12px 24px rgba(20, 26, 33, 0.08);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-main);
+    background: linear-gradient(180deg, #eceff2 0%, var(--bg-main) 100%);
+    line-height: 1.45;
+  }
+
+  .search-page-header {
+    width: min(1120px, calc(100% - 52px));
+    box-sizing: border-box;
+    display: block;
+    margin: 26px auto 0;
+    padding: clamp(24px, 4vw, 42px);
+    padding-top: 5px;
+    padding-bottom: 0;
+    background: var(--bg-panel);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 18px;
+    margin-top: clamp(20px, 3vw, 34px);
+    margin-bottom: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    max-width: 780px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .brand-logo {
+    display: block;
+    height: calc(clamp(1.8rem, 4.2vw, 2.8rem) * 1.1 + clamp(1.03rem, 1.7vw, 1.14rem) * 1.62);
+    width: auto;
+    max-height: none;
+    max-width: none;
+    flex: 0 0 auto;
+    box-shadow: none;
+  }
+
+  .brand-text strong {
+    display: block;
+    font-size: clamp(1.8rem, 4.2vw, 2.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-text span {
+    color: var(--text-muted);
+    font-size: clamp(1.03rem, 1.7vw, 1.14rem);
+    line-height: 1.62;
+    max-width: 64ch;
+  }
+
+  .site-head {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .section-nav {
+    width: fit-content;
+    margin-left: auto;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-top: 0;
+    background: #ffffff;
+    overflow-x: auto;
+  }
+
+  .section-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 7px 14px;
+    border-right: 1px solid var(--line);
+    color: #2c343d;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .section-nav a:last-child {
+    border-right: 0;
+  }
+
+  .section-nav a:hover,
+  .section-nav a:focus-visible {
+    background: #fff4f4;
+    color: var(--fes-red-dark);
+  }
+
+  .section-nav a.collection-link {
+    color: var(--fes-red);
+  }
+
+  .section-nav a.is-active {
+    position: relative;
+    background: #fff0f0;
+    color: var(--fes-red-dark);
+    font-weight: 700;
+  }
+
+  .section-nav a.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--fes-red);
+  }
+
+  .search-page-shell {
+    box-sizing: border-box;
+    width: min(1120px, calc(100% - 52px));
+    margin: 0 auto 26px;
+    padding: clamp(24px, 4vw, 42px);
+    background: var(--bg-panel);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .search-page-shell .container-fluid,
+  .search-page-shell .container {
+    max-width: 100%;
+  }
+
+  .search-page-shell .display-4 {
+    text-align: left;
+    margin: 12px 0 18px;
+    font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
+    font-size: clamp(1.8rem, 4.2vw, 2.8rem);
+    line-height: 1.1;
+  }
+
+  #search-form .form-control,
+  #search-form .input-group-text {
+    border-color: var(--fes-red);
+  }
+
+  #search-form .form-control:focus {
+    border-color: var(--fes-red);
+    box-shadow: 0 0 0 0.2rem rgba(215, 25, 32, 0.25);
+  }
+
+  #search-button,
+  #advanced-options {
+    color: var(--fes-red);
+    border-color: var(--fes-red);
+    background-color: transparent;
+  }
+
+  #search-button:hover,
+  #search-button:focus,
+  #advanced-options:hover,
+  #advanced-options:focus {
+    color: #fff;
+    border-color: var(--fes-red);
+    background-color: var(--fes-red);
+    box-shadow: 0 0 0 0.2rem rgba(215, 25, 32, 0.25);
+  }
+
+  .crawled-site-list {
+    margin: 1rem 0 0;
+  }
+  .crawled-site-list a {
+    color: #d71920;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .crawled-site-list a:hover,
+  .crawled-site-list a:focus-visible {
+    color: #b81319;
+    text-decoration: underline;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<main class="search-page-shell">
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <h4 class="display-4">
+            Sammlung {{ coll }} - Suchseite
+        </h4>
+    </div>
+</div>
+<div class="container mt-4">
+    <form class="needs-validation" id="search-form" novalidate>
+        <div class="form-row">
+            <div class="col-12">
+                <label for="search-url" class="lead" aria-label="Sammlung durchsuchen">
+                    {% set coll_title = metadata.title if metadata and metadata.title else coll %}
+                    {% autoescape false %}
+                    {{ coll_title }}-Sammlung nach URL durchsuchen:
+                    {% endautoescape %}
+                </label>
+                <a tabindex="0" class="btn btn-sm float-right btn-light" role="button" data-toggle="modal" data-target="#searchInstructions">Hilfe</a>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="col-12">
+                <input aria-label="{{ _('URL') }}" aria-required="true" class="form-control form-control-lg" id="search-url"
+                       name="search" placeholder="URL für die Suche eingeben"
+                       title="URL für die Suche eingeben" type="search" required autofocus />
+                <div class="invalid-feedback">
+                    Bitte geben Sie eine URL ein
+                </div>
+            </div>
+        </div>
+        <div class="form-row mt-2">
+            <div class="col-5">
+                <div class="custom-control custom-checkbox custom-control">
+                    <input type="checkbox" class="custom-control-input" id="open-results-new-window">
+                    <label class="custom-control-label" for="open-results-new-window">Ergebnisse in neuem Fenster öffnen</label>
+                </div>
+            </div>
+            <div class="col-7">
+                <button type="submit" id="search-button" class="btn btn-outline-danger float-right" role="button" aria-label="Suchen">
+                    Suchen
+                </button>
+                <button class="btn btn-outline-danger float-right mr-3" type="button" role="button"
+                        data-toggle="collapse" data-target="#advancedOptions" id="advanced-options"
+                        aria-expanded="false" aria-controls="advancedOptions" aria-label="Suchoptionen">
+                    Suchoptionen
+                </button>
+                <button id="reset-search-form" class="btn btn-outline-danger float-right mr-3" type="button" role="button" aria-label="Optionen zurücksetzen">
+                    Zurücksetzen
+                </button>
+            </div>
+        </div>
+        {% if coll == 'SPD' %}
+        <p class="crawled-site-list">
+            Gecrawlte Seite:
+            <a href="{{ wb_prefix }}https://www.spd.de/" target="_blank" rel="noopener noreferrer">www.spd.de</a>
+        </p>
+        {% elif coll == 'Sonstige' %}
+        <p class="crawled-site-list">
+            Gecrawlte Seite:
+            <a href="{{ wb_prefix }}https://kantine.fes.de/" target="_blank" rel="noopener noreferrer">kantine.fes.de</a>
+        </p>
+        {% endif %}
+        <div class="collapse mt-3" id="advancedOptions">
+            <div class="form-group form-row">
+                <label for="match-type-select" class="col-sm-2 col-form-label" aria-label="Übereinstimmungstyp">
+                    Übereinstimmungstyp:
+                </label>
+                <select id="match-type-select" class="form-control form-control col-sm-6">
+                    <option value="">Standard</option>
+                    <option value="prefix">Präfix</option>
+                    <option value="host">Host</option>
+                    <option value="domain">Domäne</option>
+                </select>
+            </div>
+            <p style="cursor: help;">
+               <span data-toggle="tooltip" data-placement="right"
+                     title="Beschränkt die Ergebnisse auf den angegebenen Zeitraum (einschließlich)">
+                   Zeitraum
+                </span>
+            </p>
+            <div class="form-row">
+                <div class="col-6">
+                    <label class="sr-only" for="dt-from" aria-label="Zeitraum von">Von:</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">Von:</div>
+                        </div>
+                        <input id="dt-from" type="date" placeholder="yyyy-mm-dd" name="date-range-from" class="form-control">
+                        <input id="ts-from" type="time" placeholder="hh:mm:ss" name="date-range-from-ts" class="form-control">
+                    </div>
+                </div>
+                <div class="col-6">
+                    <label class="sr-only" for="dt-to" aria-label="Zeitraum bis">Bis:</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text">Bis:</div>
+                        </div>
+                        <input id="dt-to" type="date" placeholder="yyyy-mm-dd" name="date-range-to" class="form-control">
+                        <input id="ts-to" type="time" placeholder="hh:mm:ss" name="date-range-to-ts" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mt-3">
+                <div class="form-row">
+                    <div class="col-12">
+                        <p>Filter</p>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col-6">
+                        <div class="row pb-1">
+                            <label for="filter-by" class="col-form-label col-3">Nach:</label>
+                            <select id="filter-by" class="form-control col-7">
+                                <option value="mime">MIME-Typ</option>
+                                <option value="status">Status</option>
+                                <option value="url">URL</option>
+                            </select>
+                        </div>
+                        <div class="row pb-1">
+                            <label for="filter-modifier" class="col-form-label col-3">Art:</label>
+                            <select id="filter-modifier" class="form-control col-7">
+                                <option value="=">Enthält</option>
+                                <option value="==">Entspricht genau</option>
+                                <option value="=~">Entspricht Ausdruck</option>
+                                <option value="=!">Enthält nicht</option>
+                                <option value="=!=">Ist nicht</option>
+                                <option value="=!~">Beginnt nicht mit</option>
+                            </select>
+                        </div>
+                        <div class="row pb-1">
+                            <label for="filter-expression" class="col-form-label col-3">Ausdruck:</label>
+                            <input type="text" id="filter-expression" class="form-control col-7"
+                                   placeholder="Ausdruck für den Filter eingeben">
+                        </div>
+                        <button id="add-filter" class="btn btn-outline-secondary mt-2" type="button">
+                            Filter hinzufügen
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <ul id="filter-list" class="filter-list">
+                            <li id="filtering-nothing">Kein Filter</li>
+                        </ul>
+                        <button id="clear-filters" class="btn btn-outline-danger float-right mr-2" type="button">
+                            Filter löschen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% if metadata %}
+    <div class="container mt-4 justify-content-center">
+        <p class="lead">Metadaten der Sammlung</p>
+        <div class="row">
+            <div class="col-4 pr-1">
+                <div class="list-group" id="collection-metadata" role="tablist">
+                    {% for key in metadata.keys() %}
+                        <a class="list-group-item list-group-item-action text-uppercase {% if loop.index0 == 0 %}active{% endif %}"
+                           data-toggle="list" href="#collection-metadata-{{ key }}" role="tab">
+                            {{ key }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-8 pl-1">
+                <div class="tab-content h-100">
+                    {% for key, val in metadata.items() %}
+                        <div class="tab-pane inherit-height {% if loop.index0 == 0 %}active{% endif %}"
+                             id="collection-metadata-{{ key }}" role="tabpanel">
+                            <div class="card inherit-height">
+                                <div class="card-body">
+                                    {{ val | safe }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% include "instructions.html" %}
+</main>
+{% endblock %}

@@ -25,6 +25,19 @@ Zusätzlich läuft ein **Auto-Import-Workflow** im pywb-Container:
   - `data/crawls/Sonstige/` → `Sonstige`
   - ohne passendes Verzeichnis → `Sonstige`
 
+### `entrypoint.sh`
+
+Die [`pywb/entrypoint.sh`](pywb/entrypoint.sh) ist der Startpunkt des pywb-Containers und führt beim Containerstart folgende Aufgaben aus:
+
+- Erstellt bei Bedarf die Collections `SPD`, `Gewerkschaften` und `Sonstige`.
+- Kopiert die angepassten HTML-Templates aus `/opt/pywb-templates` nach `/app/data/templates`.
+- Durchsucht `/app/imports` regelmäßig nach neuen `.warc`-, `.warc.gz`- und `.wacz`-Dateien.
+- Ordnet Dateien anhand ihres Verzeichnisnamens den passenden Collections zu; unbekannte oder nicht zugeordnete Dateien gehen in `Sonstige`.
+- Importiert neue Dateien mit `wb-manager add` und merkt bereits importierte Dateien in `/app/data/.auto-imported-warcs.txt` vor, damit sie nicht erneut importiert werden.
+- Startet pywb anschließend auf Port `8080` mit `wayback -p 8080`.
+
+Das Scanintervall beträgt standardmäßig 30 Sekunden und kann mit der Umgebungsvariable `AUTO_IMPORT_INTERVAL_SECONDS` angepasst werden.
+
 ## Start
 
 ```bash

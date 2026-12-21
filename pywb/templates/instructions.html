@@ -1,0 +1,32 @@
+<div class="modal fade" id="searchInstructions" tabindex="-1" role="dialog" aria-labelledby="searchInstructionsTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title text-muted" id="searchInstructionsTitle">Suchanleitung</h6>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Schließen">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h5>URL</h5>
+                <p>Eine URL besteht aus Protokoll, Host, optionalem Port, Pfad und optionaler Abfrage.</p>
+                <p>Das Präfix <code>protocol://</code> und ein führendes <code>www.</code> werden bei der Suche ignoriert.</p>
+
+                <h5>Suchoptionen</h5>
+                <h6>Übereinstimmungstyp</h6>
+                <ul>
+                    <li><strong>Standard:</strong> Sucht die genaue URL.</li>
+                    <li><strong>Präfix:</strong> Sucht alle URLs, die mit dem eingegebenen Text beginnen.</li>
+                    <li><strong>Host:</strong> Sucht alle URLs desselben Hosts und ignoriert Pfad und Abfrage.</li>
+                    <li><strong>Domäne:</strong> Sucht URLs einer Domäne einschließlich ihrer Unterdomänen.</li>
+                </ul>
+
+                <h6>Zeitraum</h6>
+                <p>Mit „Von“ und „Bis“ können Anfang und Ende des gesuchten Zeitraums eingeschränkt werden. Beide Grenzen sind einschließlich.</p>
+
+                <h6>Filter</h6>
+                <p>Filter können nach MIME-Typ, HTTP-Status oder URL hinzugefügt werden. Mehrere Filter werden gemeinsam auf die Ergebnisse angewendet. Denken Sie daran, den Filter vor der Suche hinzuzufügen.</p>
+            </div>
+        </div>
+    </div>
+</div>
