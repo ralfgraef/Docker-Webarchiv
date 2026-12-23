@@ -1,10 +1,17 @@
 workers: 2
-maxCrawlDepth: 1
+depth: 12
+scopeType: "domain"
+useSitemap: true
+addRedirectedSeeds: true
+maxPageRetries: 2
 userAgent: "Docker-Webarchivierung/1.0"
+headless: true
+extraChromeArgs: "--user-data-dir=/tmp/spd-profile"
 seeds:
   - url: "https://www.spd.de/"
-  # - url: "https://www.spdfraktion.de/"
-  # - url: "https://www.vorwaerts.de/"
+  - url: "https://spd.de/"
+  - url: "https://www.spdfraktion.de/"
+  - url: "https://www.vorwaerts.de/"
 
 # Ausgabe: /crawls/collections/SPD/
 collection: "SPD"

@@ -180,18 +180,75 @@
         max-width: 64ch;
     }
 
-    .baumnavigation {
-        margin-top: 28px;
-        padding: 22px 24px 20px;
+    .global-search {
+        margin-top: 20px;
+        padding: 18px 20px;
         border: 1px solid var(--line);
-        border-top: 5px solid #d9dee4;
         border-radius: var(--radius);
-        background: linear-gradient(180deg, #ffffff, #fbfcfd);
-        box-shadow: 0 10px 24px rgba(17, 23, 31, 0.06);
+        background: #fff;
+    }
+
+    .global-search h2 {
+        margin: 0 0 10px;
+        font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
+        font-size: 1.15rem;
+        line-height: 1.2;
+        color: #1f2830;
+    }
+
+    .global-search p {
+        margin: 0 0 12px;
+        color: var(--text-muted);
+        font-size: 0.98rem;
+    }
+
+    .global-search-form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .global-search-input {
+        flex: 1 1 320px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+    }
+
+    .global-search-input:focus {
+        outline: none;
+        border-color: var(--fes-red);
+        box-shadow: 0 0 0 0.2rem rgba(215, 25, 32, 0.2);
+    }
+
+    .global-search-button {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--fes-red);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--fes-red);
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .global-search-button:hover,
+    .global-search-button:focus-visible {
+        color: #fff;
+        background: var(--fes-red);
+    }
+
+    .baumnavigation {
+        margin-top: 20px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
     }
 
     .baumnavigation h2 {
-        margin: 0 0 18px;
+        margin: 0 0 10px;
         font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
         font-size: 1.18rem;
         line-height: 1.2;
@@ -202,6 +259,12 @@
         list-style: none;
         margin: 0;
         padding: 0;
+    }
+
+    .baumnavigation-help {
+        margin: 0 0 12px;
+        color: var(--text-muted);
+        font-size: 0.98rem;
     }
 
     .tree-root > li {
@@ -692,11 +755,22 @@
     </header>
 
     <section class="hero" aria-label="Einleitung">
-        <h1>Willkommen im Webarchiv</h1>
-        <p>Wählen Sie einen Bereich aus, um Bestände zu durchsuchen.</p>
+    </section>
+
+    <section class="global-search" aria-label="Sammlungsübergreifende Suche">
+        <h2>Suche über alle Sammlungen</h2>
+        <p>Geben Sie eine URL oder einen Suchbegriff ein (z. B. „kantine“), um sammlungsübergreifend zu suchen.</p>
+        <form class="global-search-form" id="global-search-form" action="{{ app_prefix }}/*/cdx" method="get">
+            <label class="sr-only" for="global-search-url">URL für sammlungsübergreifende Suche</label>
+            <input id="global-search-url" class="global-search-input" type="search" name="url" required placeholder="z. B. https://www.spd.de/ oder kantine" />
+            <button class="global-search-button" type="submit">In allen Sammlungen suchen</button>
+        </form>
+        <p id="global-search-feedback" class="sr-only" aria-live="polite"></p>
     </section>
 
     <section class="baumnavigation" aria-label="Baumnavigation">
+        <h2>Suche in ausgewählten Sammlungen</h2>
+        <p class="baumnavigation-help">Navigieren Sie zu einer ausgewählten Sammlung und recherchieren Sie gezielt dort.</p>
         
         <nav aria-label="Navigationsbaum Webarchiv">
             <ul class="tree-root">
@@ -713,8 +787,8 @@
                             </div>
                             <ul class="tree-subchildren" id="tree-children-katalog">
                                 <li><a class="tree-subnode" href="{{ app_prefix }}/SPD">SPD</a></li>
-                                <li><a class="tree-subnode" href="{{ app_prefix }}/Sonstige">Sonstige</a></li>
                                 <li><a class="tree-subnode" href="{{ app_prefix }}/Gewerkschaften">Gewerkschaften</a></li>
+                                <li><a class="tree-subnode" href="{{ app_prefix }}/Sonstige">Sonstige</a></li>
                             </ul>
                         </li>
                         <li><a class="tree-node tree-node-plain" href="{{ app_prefix }}/#pressearchiv">Pressearchiv</a></li>
@@ -818,6 +892,118 @@
         });
 
         updateKatalogToggle();
+    }
+
+    const appPrefix = "{{ app_prefix }}";
+    const globalSearchForm = document.getElementById('global-search-form');
+    const globalSearchInput = document.getElementById('global-search-url');
+    const globalSearchFeedback = document.getElementById('global-search-feedback');
+
+    const knownSearchTargets = [
+        { url: 'https://www.spd.de/', keywords: ['spd'] },
+        { url: 'https://www.spdfraktion.de/', keywords: ['spdfraktion', 'fraktion'] },
+        { url: 'https://www.vorwaerts.de/', keywords: ['vorwaerts', 'vorwärts'] },
+        { url: 'https://www.gelbehand.de/', keywords: ['gelbehand', 'gewerkschaften', 'kumpelverein'] },
+        { url: 'https://www.dgb.de/', keywords: ['dgb'] },
+        { url: 'https://www.verdi.de/', keywords: ['verdi'] },
+        { url: 'https://www.igmetall.de/', keywords: ['igmetall'] },
+        { url: 'https://www.ngg.net/', keywords: ['ngg'] },
+        { url: 'https://kantine.fes.de/', keywords: ['kantine', 'fes'] },
+        { url: 'https://www.bundestag.de/', keywords: ['bundestag'] },
+        { url: 'https://www.bundesregierung.de/', keywords: ['bundesregierung'] },
+        { url: 'https://www.bpb.de/', keywords: ['bpb'] }
+    ];
+
+    const looksLikeUrl = (value) => /^https?:\/\//i.test(value);
+    const looksLikeHost = (value) => /^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(value);
+
+    const setFeedback = (message) => {
+        if (globalSearchFeedback) {
+            globalSearchFeedback.textContent = message;
+            globalSearchFeedback.classList.remove('sr-only');
+        }
+    };
+
+    const asUrlCandidate = (value) => {
+        if (looksLikeUrl(value)) {
+            return value;
+        }
+
+        if (looksLikeHost(value)) {
+            return `https://${value}`;
+        }
+
+        return null;
+    };
+
+    const buildCandidates = (rawQuery) => {
+        const query = rawQuery.trim();
+        const normalized = query.toLowerCase();
+        const directCandidate = asUrlCandidate(query);
+
+        if (directCandidate) {
+            return [directCandidate];
+        }
+
+        const keywordMatches = knownSearchTargets
+            .filter((target) => target.url.toLowerCase().includes(normalized) || target.keywords.some((keyword) => keyword.includes(normalized)))
+            .map((target) => target.url);
+
+        return [...new Set(keywordMatches)];
+    };
+
+    const fetchCapture = async (targetUrl) => {
+        const endpoint = `${appPrefix}/*/cdx?url=${encodeURIComponent(targetUrl)}&output=json&limit=1`;
+        const response = await fetch(endpoint, { method: 'GET', headers: { Accept: 'application/json' } });
+
+        if (!response.ok) {
+            return null;
+        }
+
+        const text = await response.text();
+        const firstJsonLine = text.split('\n').find((line) => line.trim().startsWith('{'));
+        if (!firstJsonLine) {
+            return null;
+        }
+
+        try {
+            const parsed = JSON.parse(firstJsonLine);
+            if (!parsed['source-coll'] || !parsed.url) {
+                return null;
+            }
+            return { collection: parsed['source-coll'], url: parsed.url };
+        } catch (_error) {
+            return null;
+        }
+    };
+
+    if (globalSearchForm && globalSearchInput) {
+        globalSearchForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const query = globalSearchInput.value.trim();
+            if (!query) {
+                setFeedback('Bitte geben Sie eine URL oder einen Suchbegriff ein.');
+                return;
+            }
+
+            const candidates = buildCandidates(query);
+            if (!candidates.length) {
+                setFeedback('Kein passender Eintrag gefunden. Bitte geben Sie eine vollständige URL ein.');
+                return;
+            }
+
+            setFeedback('Suche läuft …');
+            for (const candidate of candidates) {
+                const capture = await fetchCapture(candidate);
+                if (capture) {
+                    window.location.assign(`${appPrefix}/${encodeURIComponent(capture.collection)}/*/${capture.url}`);
+                    return;
+                }
+            }
+
+            setFeedback('Keine Archivtreffer für die Eingabe gefunden.');
+        });
     }
 </script>
 {% endblock %}

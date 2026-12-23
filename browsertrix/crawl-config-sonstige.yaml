@@ -1,8 +1,15 @@
 workers: 2
-maxCrawlDepth: 1
+depth: 12
+scopeType: "domain"
+useSitemap: true
+addRedirectedSeeds: true
+maxPageRetries: 2
 userAgent: "Docker-Webarchivierung/1.0"
+headless: true
+extraChromeArgs: "--user-data-dir=/tmp/sonstige-profile"
 seeds:
-  - url: "https://kantine.fes.de/"
+  - url: "https://socialhistoryportal.org/"
+  # - url: "https://kantine.fes.de/"
   # - url: "https://www.bundestag.de/"
   # - url: "https://www.bundesregierung.de/"
   # - url: "https://www.bpb.de/"

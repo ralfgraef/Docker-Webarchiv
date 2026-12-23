@@ -1,7 +1,15 @@
 workers: 2
-maxCrawlDepth: 1
+depth: 12
+scopeType: "domain"
+useSitemap: true
+addRedirectedSeeds: true
+maxPageRetries: 2
 userAgent: "Docker-Webarchivierung/1.0"
+headless: true
+extraChromeArgs: "--user-data-dir=/tmp/gewerkschaften-profile"
 seeds:
+  - url: "https://www.gelbehand.de/"
+  - url: "https://gelbehand.de/"
   - url: "https://www.dgb.de/"
   - url: "https://www.verdi.de/"
   - url: "https://www.igmetall.de/"
