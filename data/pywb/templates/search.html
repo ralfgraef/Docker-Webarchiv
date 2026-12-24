@@ -238,6 +238,11 @@
   .crawled-site-list {
     margin: 1rem 0 0;
   }
+  .crawled-site-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .crawled-site-list a {
     color: #d71920;
     text-decoration: none;
@@ -307,17 +312,24 @@
         {% if coll == 'SPD' %}
         <p class="crawled-site-list">
             Gecrawlte Seite:
-            <a href="{{ wb_prefix }}https://www.spd.de/" target="_blank" rel="noopener noreferrer">www.spd.de</a>
+            <span class="crawled-site-links">
+                <a href="{{ wb_prefix }}*/https://www.spd.de/" target="_blank" rel="noopener noreferrer">www.spd.de</a>
+            </span>
         </p>
         {% elif coll == 'Gewerkschaften' %}
         <p class="crawled-site-list">
             Gecrawlte Seite:
-            <a href="{{ wb_prefix }}https://gelbehand.de/" target="_blank" rel="noopener noreferrer">gelbehand.de</a>
+            <span class="crawled-site-links">
+                <a href="{{ wb_prefix }}*/https://gelbehand.de/" target="_blank" rel="noopener noreferrer">gelbehand.de</a>
+            </span>
         </p>
         {% elif coll == 'Sonstige' %}
         <p class="crawled-site-list">
-            Gecrawlte Seite:
-            <a href="{{ wb_prefix }}https://kantine.fes.de/" target="_blank" rel="noopener noreferrer">kantine.fes.de</a>
+            Gecrawlte Seiten:
+            <span class="crawled-site-links">
+                <a href="{{ wb_prefix }}*/https://kantine.fes.de/" target="_blank" rel="noopener noreferrer">kantine.fes.de</a>
+                <a href="{{ wb_prefix }}*/https://socialhistoryportal.org/" target="_blank" rel="noopener noreferrer">socialhistoryportal.org</a>
+            </span>
         </p>
         {% endif %}
         <div class="collapse mt-3" id="advancedOptions">

@@ -28,3 +28,4 @@
 /app/imports/collections/Sonstige/archive/rec-b381faff37c8-Sonstige-20261222211319532-0.warc.gz
 /app/imports/collections/Sonstige/archive/rec-b381faff37c8-Sonstige-20261223161033759-1.warc.gz
 /app/imports/collections/Sonstige/archive/rec-b381faff37c8-Sonstige-20261223192847476-0.warc.gz
+/app/imports/collections/Sonstige/archive/rec-b381faff37c8-Sonstige-20261224205752507-0.warc.gz
